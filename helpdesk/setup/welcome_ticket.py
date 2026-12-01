@@ -46,7 +46,7 @@ Feel free to click around and explore our product.
 If you need help, reach out to us here: <a href="https://support.zexton.com" style="color: #3b82f6;">https://support.zexton.com</a>
 <br><br>
 Cheers,<br>
-Team Frappe
+Team Zexton
 </div>
 """
 
