@@ -26,9 +26,10 @@ get_site_info = "helpdesk.activation.get_site_info"
 
 after_install = "helpdesk.setup.install.after_install"
 before_uninstall = "helpdesk.setup.install.before_uninstall"
+# Zexton: no download_corpus (NLTK data from the internet, every migrate and every few minutes).
+# The server may not reach the internet; article search works without it (helpdesk/api/article.py).
 after_migrate = [
     "helpdesk.search.build_index_in_background",
-    "helpdesk.search.download_corpus",
 ]
 
 # Full Text Search
@@ -41,7 +42,6 @@ sqlite_search = [
 scheduler_events = {
     "all": [
         "helpdesk.search.build_index_if_not_exists",
-        "helpdesk.search.download_corpus",
     ],
     "daily": [
         "helpdesk.helpdesk.doctype.hd_ticket.hd_ticket.close_tickets_after_n_days"
