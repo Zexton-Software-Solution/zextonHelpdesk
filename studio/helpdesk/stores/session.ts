@@ -34,7 +34,8 @@ function createSessionStore() {
   let sessionRequest = null
 
   const isGuest = computed(() => (config.value?.session_user || 'Guest') === 'Guest')
-  const canCreateTicket = computed(() => !isGuest.value)
+  // Zexton: guests raise tickets too, on support's own /raise-ticket form (router.ts)
+  const canCreateTicket = computed(() => true)
   const canGiveFeedback = computed(() => !isGuest.value || Boolean(config.value?.allow_anonymous_article_voting))
   const isPublicKnowledgeBase = computed(() => Boolean(config.value?.public_knowledge_base))
   const isAgent = computed(() => Boolean(config.value?.is_agent))

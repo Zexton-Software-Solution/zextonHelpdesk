@@ -14,5 +14,12 @@ export default {
       const screens = to.hash.slice('#settings/'.length).split('/')
       return { path: settingsPath(to.path, screens), query: to.query, replace: true }
     })
+    // Zexton: every "Raise a ticket" (header, articles, search, ticket list) opens support's own form,
+    // where guests can write too and signed-in customers pick their products
+    router.beforeEach((to) => {
+      if (to.path.replace(/\/$/, '') !== '/my-tickets/new') return
+      window.location.assign('/raise-ticket')
+      return false
+    })
   },
 }
